@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedTrack - Dashboard</title>
+    <!-- Include Font Awesome for icons -->
+    <link rel="stylesheet1" href="style4.css">
+    <!-- Link to the improved CSS -->
+   
+</head>
+<body>
+    <style>
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    background-color: #f4f4f9;
+    height: 100vh;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: 250px;
+    background-color: #1d3557;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    height: 100vh;
+}
+
+.sidebar h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.user-profile {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.profile-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    width: 100%;
+}
+
+.sidebar ul li {
+    width: 100%;
+}
+
+.sidebar ul li a {
+    display: block;
+    color: #ffffff;
+    padding: 15px;
+    text-decoration: none;
+    font-size: 18px;
+    transition: background-color 0.3s;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background-color: #457b9d;
+    border-left: 5px solid #a8dadc;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.main-content h1 {
+    margin-bottom: 20px;
+    color: #1d3557;
+}
+
+/* Dashboard Cards */
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: calc(50% - 10px);
+    min-width: 300px;
+    text-align: center;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: #1d3557;
+}
+
+.card p {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.card a {
+    color: #457b9d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+/* Help Center */
+.help-center {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.help-center img {
+    width: 50px;
+    margin-bottom: 10px;
+}
+
+.help-center button {
+    background-color: #457b9d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.help-center button:hover {
+    background-color: #1d3557;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 10px;
+    background-color: #1d3557;
+    color: white;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px 0;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .sidebar ul li {
+        flex: 1;
+        text-align: center;
+    }
+
+    .dashboard-cards {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+    }
+}
+</style>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>MedTrack</h2>
+        <div class="user-profile">
+            <img src="https://ui-avatars.com/api/?name=<?php echo urlencode($user_name); ?>&size=80" alt="User Profile" class="profile-logo">
+            <p>Welcome, <?php echo htmlspecialchars($user_name); ?></p>
+        </div>
+        <ul>
+             <ul>
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="appointments.html">Appointments</a></li>
+            <li><a href="billing.php">Billing</a></li>
+            <li><a href="logout.php">Logout</a></li>
+        </ul>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1>Welcome to Your Dashboard</h1>
+        <div class="dashboard-cards">
+            <div class="card">
+                <h3>Upcoming Appointments</h3>
+                <p><?php echo htmlspecialchars($appointment_date); ?></p>
+                <a href="appointments.html">View Appointments</a>
+            </div>
+            <div class="card">
+                <h3>Medical History</h3>
+                <p>Last visit:</p>
+                <a href="medical_history.html">View Medical History</a>
+            </div>
+            <div class="card">
+                <h3>Profile</h3>
+                <p>Name: <?php echo htmlspecialchars($user_name); ?></p>
+                <a href="profile.html">View Profile</a>
+            </div>
+            <div class="card">
+                <h3>Schedule</h3>
+                <p>You have 2 new notifications.</p>
+                <a href="medicine_schedule.html">View Notifications</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Center -->
+    <div class="help-center">
+        <img src="path/to/help-center-icon.png" alt="Help Center Icon">
+        <p>Visit our help center</p>
+        <button>Start</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; <script>document.write(new Date().getFullYear());</script> MedTrack Service
+    </footer>
+</body>
+</html>

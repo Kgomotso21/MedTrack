@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedTrack - Home</title>
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> <!-- Font Awesome for icons -->
+</head>
+<body>
+<!-- Sidebar -->
+    <div class="sidebar">
+        <h2>MedTrack</h2>
+        <div class="user-profile">
+            <img src="https://ui-avatars.com/api/?name=<?php echo urlencode($user_name); ?>&size=80" alt="User Profile" class="profile-logo">
+            <p>Welcome, <?php echo htmlspecialchars($user_name); ?></p>
+        </div>
+        <ul>
+             <ul>
+            <li><a href="mainpage.html">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="appointments.html">Appointments</a></li>
+			<li><a href="Exercise routine.html">Exercise routine</a></li>
+            <li><a href="billing.php">Billing</a></li>
+            <li><a href="logout.php">Logout</a></li>
+        </ul>
+   <header>
+    <nav>
+        <div class="logo" ><i class="fa-solid fa-heartbeat"></i> MedTrack</div>
+        <div class="nav-buttons">
+           <a href="http://localhost/medtrack/signup.php"><button onclick= "navigateToSignIn()">Sign Up</button></a>
+            <a href="http://localhost/medtrack/signin.php"> <button onclick="navigateToSignIn()">Sign In</button></a>
+        </div>
+    </nav>
+</header>
+
+    <main>
+        <div class="hero">
+            <h1>Welcome to MedTrack</h1>
+            <img src="image1.jpg" width="500" height="250" align="center">
+            <p>Your trusted partner in medical guidance and tracking.</p>
+            <button  class="cta-button" onclick="navigateToServices()">Explore Our Services</button>
+        </div>
+
+        <!-- Services Section -->
+        <section class="services">
+            <h2>Our Services</h2>
+            <div class="service-container">
+                <div class="service-card">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <h3>Consultation</h3>
+                    <p>Connect with expert medical professionals for guidance and support.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-pills"></i>
+                    <h3>Medication Tracking</h3>
+                    <p>Keep track of your medications and receive timely reminders.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-file-medical"></i>
+                    <h3>Health Records</h3>
+                    <p>Securely store and access your medical records anytime, anywhere.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 MedTrack. All rights reserved.</p>
+    </footer>
+    <script>
+        // Function to navigate to the sign-up page
+        function navigateToSignUp() {
+            window.location.href = 'signup.html';  // Redirects to the signup page
+        }
+
+        // Function to navigate to a services page (placeholder)
+        function navigateToServices() {
+            alert('Sign Up to Explore Our Services!');
+        }
+    </script>
+</body>
+</html>
+

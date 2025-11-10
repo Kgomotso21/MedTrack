@@ -1,0 +1,150 @@
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9; /* Light background */
+    color: #333; /* Dark text */
+    display: flex;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 250px;
+    background-color: #004085; /* Deep blue shade */
+    color: #fff;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: fixed;
+}
+
+.sidebar h2 {
+    font-size: 24px;
+    margin: 20px 0;
+}
+
+.user-profile {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.user-profile img {
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+.sidebar ul li {
+    width: 100%;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #fff;
+    padding: 15px;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background-color: #0056b3; /* Lighter blue for hover */
+}
+
+/* Main Content Styling */
+.main-content {
+    margin-left: 270px; /* Adjusted for sidebar */
+    padding: 20px;
+}
+
+.main-content h1 {
+    color: #004085;
+}
+
+/* Dashboard Cards */
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex: 1 1 calc(50% - 40px); /* Responsive cards */
+    min-width: 300px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #004085;
+    margin-bottom: 10px;
+}
+
+.card a {
+    color: #0056b3;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+/* Help Center */
+.help-center {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #004085;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.help-center img {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 10px;
+}
+
+.help-center button {
+    background-color: #0056b3;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.help-center button:hover {
+    background-color: #007bff;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background-color: #004085;
+    color: #fff;
+    padding: 10px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+</style>

@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logging Out - MedTrack</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Include your external CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header or Navigation (Optional) -->
+    <!-- You can include a minimal header if consistent with your other pages -->
+<!-- Sidebar -->
+    <div class="sidebar">
+        <h2>MedTrack</h2>
+        <div class="user-profile">
+            <img src="https://ui-avatars.com/api/?name=<?php echo urlencode($user_name); ?>&size=80" alt="User Profile" class="profile-logo">
+            <p>Welcome, <?php echo htmlspecialchars($user_name); ?></p>
+        </div>
+        <ul>
+             <ul>
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="appointments.html">Appointments</a></li>
+            <li><a href="billing.php">Billing</a></li>
+            <li><a href="logout.php">Logout</a></li>
+        </ul>
+    <!-- Main Content -->
+    <div class="main-content logout-page">
+        <div class="logout-message">
+            <h2>You have been logged out.</h2>
+            <p>Thank you for using MedTrack.</p>
+            <p>For More Information Contact Us: 011 123 4564 OR Medtrack@helpline.co.za </p>
+            <a href="homepage.html" class="btn">Return to Home</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; <script>document.write(new Date().getFullYear());</script> MedTrack Service
+    </footer>
+
+    <!-- Optional JavaScript for Redirect -->
+    <script>
+        // Redirect to login page after a delay (e.g., 5 seconds)
+        setTimeout(function() {
+            window.location.href = 'login.html';
+        }, 5000);
+    </script>
+
+    <style>
+        /* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Body Styling */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f4f8;
+    color: #333;
+    padding: 20px;
+}
+
+/* Main Content Container */
+.main-content.logout-page {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+/* Logout Message */
+.logout-message h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #1d3557;
+}
+
+.logout-message p {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+/* Contact Info */
+.logout-message p:last-of-type {
+    font-weight: bold;
+    color: #457b9d;
+    margin-bottom: 25px;
+}
+
+/* Button Styling */
+.btn {
+    display: inline-block;
+    background-color: #457b9d;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #1d3557;
+    transform: translateY(-3px);
+}
+
+/* Footer Styling */
+footer {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+}
+
+footer script {
+    display: inline;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .main-content.logout-page {
+        padding: 20px;
+    }
+
+    .logout-message h2 {
+        font-size: 24px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+    }
+}
+
+
+
+
+    </style>
+</body>
+</html>

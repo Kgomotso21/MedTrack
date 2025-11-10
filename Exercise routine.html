@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Exercise Routine</title>
+    <link rel="stylesheet" href="exercise-style.css">
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            padding: 20px;
+            color: #333;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #444;
+            margin-bottom: 20px;
+        }
+        .day-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .day-card {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 45%;
+            margin: 15px;
+            padding: 20px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .day-card:hover {
+            transform: translateY(-10px);
+        }
+        .day-card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .day-card h3 {
+            color: #1d3557;
+            margin-bottom: 10px;
+        }
+        .day-card p {
+            line-height: 1.5;
+            color: #666;
+        }
+        .icon {
+            font-size: 24px;
+            margin-right: 10px;
+            color: #457b9d;
+        }
+        .weekend {
+            background-color: #d4edda;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #1d3557;
+            color: white;
+            margin-top: 20px;
+        }
+        .timer {
+            font-size: 18px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<!-- Sidebar -->
+    <div class="sidebar">
+        <h2>MedTrack</h2>
+        <div class="user-profile">
+            <img src="https://ui-avatars.com/api/?name=<?php echo urlencode($user_name); ?>&size=80" alt="User Profile" class="profile-logo">
+            <p>Welcome, <?php echo htmlspecialchars($user_name); ?></p>
+        </div>
+        <ul>
+             <ul>
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="appointments.html">Appointments</a></li>
+            <li><a href="billing.php">Billing</a></li>
+            <li><a href="logout.php">Logout</a></li>
+        </ul>
+    <h1>Weekly Exercise Routine</h1>
+
+    <div class="day-container">
+        <!-- Monday to Friday -->
+        <div class="day-card" onclick="startTimer(15, 'Monday')">
+            <img src="pushup.jpg" alt="Pushups">
+            <h3><i class="icon fas fa-dumbbell"></i>Monday: Strength Training</h3>
+            <p>Perform 3 sets of 15 push-ups, 20 squats, and 10 burpees. Focus on proper form.</p>
+            <div id="timer-Monday" class="timer"></div>
+        </div>
+
+        <div class="day-card" onclick="startTimer(30, 'Tuesday')">
+            <img src="yoga.jpg" alt="Yoga">
+            <h3><i class="icon fas fa-spa"></i>Tuesday: Yoga and Flexibility</h3>
+            <p>Practice 30 minutes of Vinyasa Yoga focusing on flexibility and balance.</p>
+            <div id="timer-Tuesday" class="timer"></div>
+        </div>
+
+        <div class="day-card" onclick="startTimer(60, 'Wednesday')">
+            <img src="running.jpg" alt="Running">
+            <h3><i class="icon fas fa-running"></i>Wednesday: Cardio</h3>
+            <p>Go for a 5km run or brisk walk. Keep a steady pace and track your heart rate.</p>
+            <div id="timer-Wednesday" class="timer"></div>
+        </div>
+
+        <div class="day-card" onclick="startTimer(20, 'Thursday')">
+            <img src="high.jpg" alt="HIIT">
+            <h3><i class="icon fas fa-heartbeat"></i>Thursday: HIIT</h3>
+            <p>Perform 20 minutes of High-Intensity Interval Training with short rest breaks.</p>
+            <div id="timer-Thursday" class="timer"></div>
+        </div>
+
+        <div class="day-card" onclick="startTimer(40, 'Friday')">
+            <img src="pilates.jpg" alt="Pilates">
+            <h3><i class="icon fas fa-balance-scale"></i>Friday: Pilates</h3>
+            <p>Complete a 40-minute Pilates session focusing on core strength and posture.</p>
+            <div id="timer-Friday" class="timer"></div>
+        </div>
+
+        <!-- Saturday and Sunday -->
+        <div class="day-card weekend" onclick="startTimer(45, 'Saturday')">
+            <img src="brain.jpg" alt="Brain Puzzle">
+            <h3><i class="icon fas fa-brain"></i>Saturday: Cognitive Exercise</h3>
+            <p>Complete a challenging crossword or Sudoku puzzle. Duration: 45 minutes.</p>
+            <div id="timer-Saturday" class="timer"></div>
+        </div>
+
+        <div class="day-card weekend" onclick="startTimer(60, 'Sunday')">
+            <img src="memory.jpg" alt="Memory Game">
+            <h3><i class="icon fas fa-puzzle-piece"></i>Sunday: Memory Training</h3>
+            <p>Practice memory games or engage in a strategic board game. Duration: 1 hour.</p>
+            <div id="timer-Sunday" class="timer"></div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; <script>document.write(new Date().getFullYear());</script> Weekly Fitness Program
+    </footer>
+
+    <script>
+        let timers = {};
+
+        function startTimer(duration, day) {
+            let timerDisplay = document.getElementById('timer-' + day);
+            let secondsLeft = duration * 60;  // Convert minutes to seconds
+            let interval = setInterval(function () {
+                let minutes = Math.floor(secondsLeft / 60);
+                let seconds = secondsLeft % 60;
+                timerDisplay.textContent = `Time remaining: ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                secondsLeft--;
+
+                if (secondsLeft < 0) {
+                    clearInterval(interval);
+                    timerDisplay.textContent = `Time's up!`;
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

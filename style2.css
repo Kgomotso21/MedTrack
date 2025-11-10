@@ -1,0 +1,190 @@
+/* General styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: #333;
+}
+
+header {
+    background-color: #1a73e8;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    color: white;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.logo i {
+    margin-right: 10px;
+    color: #e63946;  /* Red heart icon */
+}
+
+nav button {
+    background-color: white;
+    color: #1a73e8;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+nav button:hover {
+    background-color: #e63946;
+    color: white;
+}
+
+/* Hero section */
+.hero {
+    margin: 100px auto;
+    max-width: 600px;
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: #1a73e8;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    background-color: #e63946;
+    color: white;
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #d62839;
+}
+
+/* Services section */
+.services {
+    background-color: #f9f9f9;
+    padding: 50px 0;
+}
+
+.services h2 {
+    font-size: 36px;
+    color: #1a73e8;
+    margin-bottom: 30px;
+}
+
+.service-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.service-card {
+    background-color: white;
+    padding: 20px;
+    width: 250px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+}
+
+.service-card i {
+    font-size: 40px;
+    color: #e63946;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    font-size: 24px;
+    color: #1a73e8;
+}
+
+.service-card p {
+    color: #555;
+}
+
+/* Footer */
+footer {
+    margin-top: 50px;
+    background-color: #333;
+    color: white;
+    padding: 15px 0;
+}
+/* Header styles */
+header {
+    background-color: #1a73e8;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;  /* Aligns items to the sides */
+    align-items: center;
+    color: white;
+}
+
+nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;  /* Space between logo and buttons */
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.logo i {
+    margin-right: 10px;
+    color: #e63946;  /* Red heart icon */
+}
+
+/* Navigation buttons container */
+.nav-buttons {
+    display: flex;
+    gap: 15px;  /* Space between buttons */
+}
+
+/* Style for both buttons */
+.nav-buttons button {
+    background-color: white;
+    color: #1a73e8;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.nav-buttons button:hover {
+    background-color: #e63946;
+    color: white;
+}
